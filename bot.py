@@ -1,4 +1,6 @@
 import telebot
+import time
+import os
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 from logic import generate_image
 from config import key
@@ -61,13 +63,18 @@ def handle_prompt(message):
         bot.reply_to(message, "Сначала нажми /start")
         return
     prompt = message.text
-    bot.reply_to(message, "Генерирую, подождити чутьчуть...")
+    bot.send_chat_action(message.chat.id, 'typing')
+    wait_msg = bot.reply_to(message, "Генерирую, подождити чутьчуть...")
+    time.sleep(1)
     result = generate_image(prompt, style=user["style"], width=user["width"], height=user["height"])
     if result:
         with open(result, "rb") as photo:
             bot.send_photo(message.chat.id, photo)
+        bot.delete_message(message.chat.id, wait_msg.message_id)
+        os.remove(result)
         bot.send_message(message.chat.id, "Гатова")
     else:
+        bot.delete_message(message.chat.id, wait_msg.message_id)
         bot.reply_to(message, "ашибка лол, попробуй еще раз")
 
 bot.infinity_polling()

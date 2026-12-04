@@ -14,13 +14,14 @@ def generate_image(prompt):
     url = f"https://gen.pollinations.ai/image/{prompt}"
     response = requests.get(url, params=params, headers=headers)
     if response.status_code == 200:
-        with open("M6L1/anime_girl_dattebayo.png", "wb") as f:
+        filename = "M6L1/anime_girl_dattebayo.png"
+        with open(filename, "wb") as f:
             f.write(response.content)
-        return "УФПЕФНО САХРАНИНО"
+        return filename
     else:
-        return "ашибка лол"
+        return None
     
 
 if __name__ == "__main__":
-    text = generate_image("Beautiful anime cute style, girl, long hair, blue eyes, wearing a school uniform, sitting in a classroom, soft lighting, detailed background")
+    text = generate_image("Beautiful anime cute style, girl, long pink hair, blue eyes, wearing a school uniform, sitting in a classroom, soft lighting, detailed background")
     print(text)
